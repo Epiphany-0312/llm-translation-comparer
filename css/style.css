@@ -1,0 +1,254 @@
+/* General Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #1a237e;
+    margin: 0;
+}
+
+h2 {
+    color: #3f51b5;
+    border-bottom: 2px solid #c5cae9;
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+h3 {
+    color: #5c6bc0;
+    margin-top: 20px;
+}
+
+/* Forms & Inputs */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background-color: #3f51b5;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #303f9f;
+}
+
+button:disabled {
+    background-color: #9fa8da;
+    cursor: not-allowed;
+}
+
+button.small-btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.prompt-warning {
+    background-color: #fff9c4;
+    border-left: 4px solid #fdd835;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+
+.status-indicator {
+    margin-left: 10px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Layout */
+.main-layout {
+    display: flex;
+    min-height: 60vh;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+.panel {
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.left-panel {
+    flex-basis: 50%;
+    position: relative;
+    display: flex; /* For resizer */
+}
+
+.panel-content {
+    flex-grow: 1;
+}
+
+.right-panel {
+    flex-basis: 50%;
+    background-color: #f8f9fa;
+}
+
+.resizer {
+    width: 10px;
+    cursor: col-resize;
+    background-color: #e0e0e0;
+    position: absolute;
+    top: 0;
+    right: -5px;
+    bottom: 0;
+    z-index: 10;
+}
+
+/* Sections */
+.config-section {
+    margin-bottom: 30px;
+}
+
+#review-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Dynamic Content */
+.model-selector-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.model-selector-item select {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.variable-input-group {
+    margin-bottom: 10px;
+}
+
+.variable-input-group label {
+    font-weight: normal;
+    font-style: italic;
+}
+
+.key-value-editor .kv-pair {
+    display: flex;
+    margin-bottom: 5px;
+}
+.key-value-editor input {
+    margin-right: 5px;
+}
+
+/* Results & Review */
+.translation-result-card, .review-result-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    background-color: #e8eaf6;
+    padding: 10px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-body {
+    padding: 15px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    display: none; /* Collapsed by default */
+}
+.card-body.show {
+    display: block;
+}
+
+#review-result-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#review-result-container th, #review-result-container td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+#review-result-container th {
+    background-color: #e8eaf6;
+}
+
+#review-result-container .rank-col { width: 10%; }
+#review-result-container .model-col { width: 20%; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .main-layout {
+        flex-direction: column;
+    }
+    .resizer { display: none; }
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .header-actions {
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM 翻译水平检测工具</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LLM 翻译水平检测工具</h1>
+            <div class="header-actions">
+                <button id="import-config-btn">导入配置</button>
+                <input type="file" id="import-config-input" accept=".json" style="display: none;">
+                <button id="export-config-btn">导出配置</button>
+                <button id="clear-cache-btn">清除缓存并重置</button>
+            </div>
+        </header>
+
+        <section id="api-config-section" class="config-section">
+            <h2>1. API 配置</h2>
+            <div class="form-group">
+                <label for="api-url">API 地址 (例如: https://api.openai.com)</label>
+                <input type="text" id="api-url" placeholder="请输入 /v1 模型兼容的 API 地址">
+            </div>
+            <div class="form-group">
+                <label for="api-key">API 密钥</label>
+                <input type="password" id="api-key" placeholder="请输入 API 密钥">
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <div class="panel left-panel">
+                <div class="panel-content">
+                    <section id="translation-config-section" class="config-section">
+                        <h2>2. 翻译设置</h2>
+                        <div id="model-selectors-container">
+                            <!-- 模型选择器将在这里动态添加 -->
+                        </div>
+                        <button id="add-model-btn" class="small-btn">+ 添加对比模型</button>
+                        <hr>
+                        <div class="form-group">
+                            <label for="source-text">待翻译原文 (段落之间请用换行分隔)</label>
+                            <textarea id="source-text" rows="10"></textarea>
+                        </div>
+                    </section>
+                    
+                    <section id="prompt-config-section" class="config-section">
+                        <h2>3. 提示词设置</h2>
+                        <div class="form-group">
+                            <label for="translation-prompt">翻译提示词</label>
+                            <div class="prompt-warning">
+                                提示: 请确保提示词中包含关于使用 `%%` 分隔段落的指令, 以保证翻译后格式正确。
+                            </div>
+                            <textarea id="translation-prompt" rows="15"></textarea>
+                        </div>
+                        <div id="prompt-variables-container">
+                             <!-- 提示词变量输入框将在这里动态生成 -->
+                             <h3>提示词变量</h3>
+                             <div id="variables-inputs"></div>
+                        </div>
+                    </section>
+                </div>
+                <div class="resizer" id="resizer"></div>
+            </div>
+
+            <div class="panel right-panel">
+                 <div class="panel-content">
+                    <div class="translation-actions">
+                        <button id="translate-btn" disabled>翻译</button>
+                        <span id="translate-status" class="status-indicator"></span>
+                    </div>
+                    <div id="translation-results-container">
+                        <!-- 翻译结果将在这里显示 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="review-section" class="config-section">
+            <h2>4. 机器评审</h2>
+            <div class="review-controls">
+                <div class="form-group">
+                    <label for="reviewer-model-select">选择评审专家模型</label>
+                    <select id="reviewer-model-select" disabled></select>
+                </div>
+                <button id="review-btn" disabled>进行机器评审</button>
+                <span id="review-status" class="status-indicator"></span>
+            </div>
+             <div class="form-group">
+                <label for="review-prompt">评审提示词</label>
+                <textarea id="review-prompt" rows="15"></textarea>
+            </div>
+            <div id="review-result-container">
+                <!-- 评审结果将在这里显示 -->
+            </div>
+        </section>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
